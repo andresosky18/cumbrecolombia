@@ -1,0 +1,13 @@
+# Activa el motor de reescritura
+RewriteEngine On
+
+# Si la URL no corresponde a un archivo o directorio real, 
+# y termina con .html, reescribe la URL sin la extensión .html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^/]+)$ /$1.html [L]
+
+# Si alguien intenta acceder a una URL con .html en la barra de direcciones,
+# redirige a la misma URL pero sin la extensión .html.
+RewriteCond %{THE_REQUEST} \s/([^\s]+)\.html [NC]
+RewriteRule ^([^\s]+)\.html$ /$1 [R=301,L]

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo | Cumbre Colombia</title>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/navbar-modal.js"></script>
+
+    <style>
+      #ftco-loader {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: #ffffff; z-index: 99999;
+        display: flex; justify-content: center; align-items: center;
+        transition: opacity 0.5s ease;
+      }
+      #ftco-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      .spinner {
+        width: 50px; height: 50px;
+        border: 5px solid #eee; border-top-color: #F96D00;
+        border-radius: 50%; animation: spin 1s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .instructor-img-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      
+      .instructor-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+      }
+
+      .job-title-overlay {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: white;
+        font-weight: 500;
+        font-size: 14px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        z-index: 10;
+      }
+    </style>
+</head>
+<body class="bg-gray-100 font-['Roboto',_sans-serif] antialiased">
+
+  <div id="ftco-loader"><div class="spinner"></div></div>
+  <div id="header-placeholder"></div>
+
+  <main class="container mx-auto p-4 md:p-12 mt-32">
+    <div class="text-center mb-16">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Nuestros Instructores</h1>
+        <p class="text-gray-600 mt-4 text-lg italic">Expertos en seguridad y formación profesional</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 px-4">
+      
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/ABYDAL.webp" alt="Abidan Moreno">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Abidan Moreno</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/GUSTAVO.webp" alt="Gustavo Rodríguez">
+            </div>
+            <p class="job-title-overlay">Alturas y Confinados</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Gustavo Rodríguez</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/JHONY.webp" alt="Alexander Cely">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Alexander Cely</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/ALISSON.webp" alt="Alisson Acuña">
+            </div>
+            <p class="job-title-overlay">Instructora de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Alisson Acuña</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/Clauu.webp" alt="Claudia Manrique">
+            </div>
+            <p class="job-title-overlay">Instructora de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Claudia Manrique</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/OMAR.webp" alt="Omar Chaparro">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Omar Chaparro</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/JERSON.webp" alt="Jerson Zambrano">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Jerson Zambrano</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/JEIMY.webp" alt="Jeimy Tenjo">
+            </div>
+            <p class="job-title-overlay">Instructora de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Jeimy Tenjo</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-white">
+            <div class="instructor-img-container">
+                <img src="images/PABLO.webp" alt="Pablo Ramirez">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Pablo Ramirez</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-gray-200">
+            <div class="instructor-img-container">
+                <img src="https://ui-avatars.com/api/?name=Cristian+Camargo&background=CBD5E1&color=64748b&size=512" alt="Cristian Camargo">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Cristian Camargo</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-gray-200">
+            <div class="instructor-img-container">
+                <img src="https://ui-avatars.com/api/?name=Luis+Medina&background=CBD5E1&color=64748b&size=512" alt="Luis Medina">
+            </div>
+            <p class="job-title-overlay">Instructor de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Luis Medina</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden text-center transform transition-all hover:scale-[1.02]">
+        <div class="relative aspect-[4/5] bg-gray-200">
+            <div class="instructor-img-container">
+                <img src="https://ui-avatars.com/api/?name=Mariana+Vergel&background=CBD5E1&color=64748b&size=512" alt="Mariana Vergel">
+            </div>
+            <p class="job-title-overlay">Instructora de Alturas</p>
+        </div>
+        <div class="p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Mariana Vergel</h2>
+            <p class="text-orange-500 font-bold text-sm mt-1 uppercase tracking-widest">Cumbre Colombia</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch('header.html').then(r => r.text()).then(d => document.getElementById('header-placeholder').innerHTML = d);
+    });
+    window.addEventListener('load', () => document.getElementById('ftco-loader').classList.add('hidden'));
+  </script>
+</body>
+</html>

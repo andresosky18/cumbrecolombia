@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5RVHB936');</script>
+  <title>Bienestar Empresarial | Cumbre Colombia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+  <script src="js/navbar-modal.js"></script>
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Abril+Fatface" rel="stylesheet">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <style>
+    /* Variables de color para esta sección (Beige/Dorado) */
+    :root {
+      --beige: #d4af37;
+      --beige-dark: #b8932f;
+    }
+
+    /* Loader */
+    #ftco-loader {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: #ffffff; z-index: 99999;
+      display: flex; justify-content: center; align-items: center;
+      transition: opacity 0.5s ease;
+    }
+    #ftco-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .spinner {
+      width: 50px; height: 50px;
+      border: 5px solid #eee;
+      border-top-color: var(--beige);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* WhatsApp Button Styles */
+    .whatsapp-button {
+      position: fixed; bottom: 90px; right: 20px; z-index: 1001; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      background: none; width: 88px; height: 88px; border-radius: 50%;
+    }
+    #whatsappAnim { width: 85px; height: 85px; }
+    .help-window {
+      position: fixed; bottom: 90px; right: 20px; width: 320px; background: #fff;
+      border-radius: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 999;
+      display: none; flex-direction: column; max-height: 80vh; border: 2px solid #25d366;
+    }
+    .help-window.show { display: flex; }
+    .help-header {
+      background: #25d366; padding: 15px; font-weight: bold; display: flex;
+      justify-content: space-between; color: white; border-radius: 14px 14px 0 0;
+    }
+    .help-options li a { display: block; padding: 12px 15px; border-bottom: 1px solid #eee; color: #333; }
+    .help-options li a:hover { background-color: #f0fdf4; color: #25d366; }
+
+    /* Menú Colores */
+    .menu-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 20px; background: #f9fafb; }
+    .menu-btn { padding: 10px 20px; border-radius: 8px; color: white; font-weight: bold; text-align: center; transition: transform 0.2s; }
+    .menu-btn:hover { transform: translateY(-2px); }
+    .btn-blue { background-color: #3b82f6; }
+    .btn-orange { background-color: #f97316; }
+    .btn-green { background-color: #10b981; }
+    .btn-red { background-color: #ef4444; }
+    .btn-yellow { background-color: #facc15; }
+    .btn-gray { background-color: #6b7280; }
+
+    /* Estilos específicos de Bienestar */
+    .text-accent { color: var(--beige); }
+    .bg-accent { background-color: var(--beige); }
+    .border-accent { border-color: var(--beige); }
+    .hover-bg-accent:hover { background-color: var(--beige-dark); }
+  </style>
+</head>
+
+<body class="font-['Roboto',_sans-serif] antialiased bg-gray-50 text-gray-900">
+
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RVHB936" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div id="ftco-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="whatsapp-button" onclick="toggleHelp(event)" title="Contacta con un asesor">
+    <div id="whatsappAnim"></div>
+  </div>
+
+  <div id="helpModal" class="help-window">
+    <div class="help-header">
+      <span>¿En qué podemos ayudarte?</span>
+      <button onclick="toggleHelp(event)" class="text-white font-bold text-lg">✕</button>
+    </div>
+    <ul class="help-options">
+      <li><a href="https://wa.me/573224064354?text=Info%20Exámenes%20Médicos" target="_blank">1. Examen Médico</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Curso%20Alturas" target="_blank">2. Curso en Alturas</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Espacios%20Confinados" target="_blank">3. Espacios Confinados</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Equipos" target="_blank">4. Inspección de Equipos</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Anclajes" target="_blank">5. Instalación de Anclajes</a></li>
+      <li><a href="https://wa.me/573224064354?text=Descargar%20Certificados" target="_blank">6. Descargar Certificados</a></li>
+      <li><a href="https://wa.me/573224064354?text=Asesor" target="_blank">7. Asesor</a></li>
+    </ul>
+  </div>
+
+  <div id="header-placeholder"></div>
+
+  <section class="relative h-[90vh] md:h-screen flex items-center justify-center bg-cover bg-center"
+           style="background-image:url('images/fincawa.webp');">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#d4af37]/80 to-transparent"></div>
+    <div class="relative z-10 text-left max-w-3xl px-6">
+      <p class="uppercase tracking-wider text-sm text-white mb-2">Personas primero</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6">Bienestar Empresarial</h1>
+      <p class="text-white text-lg mb-6">
+        Programas integrales de salud física y mental, pausas activas, ergonomía y jornadas de promoción,
+        diseñados para mejorar el clima laboral y la productividad.
+      </p>
+      <div class="flex gap-4">
+        <a href="#programas" class="px-6 py-3 bg-white text-gray-800 font-semibold rounded-md hover:bg-gray-100 transition">Ver Programas</a>
+        <a href="https://wa.me/573224064354?text=Hola,%20quiero%20agendar%20un%20programa%20de%20Bienestar%20Empresarial"
+           target="_blank"
+           class="px-6 py-3 border border-white text-white rounded-md hover:bg-white hover:text-gray-800 transition">Agendar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-grid">
+    <a href="Examenes" class="menu-btn btn-blue">Exámenes</a>
+    <a href="Alturas" class="menu-btn btn-orange">Alturas</a>
+    <a href="Confinados" class="menu-btn btn-green">Confinados</a>
+    <a href="Equipos" class="menu-btn btn-red">Equipos</a>
+    <a href="Anclajes" class="menu-btn btn-yellow">Anclajes</a>
+    <a href="Andamios" class="menu-btn btn-gray">Andamios</a>
+  </div>
+
+  <section id="programas" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900">Programas de Bienestar</h2>
+        <p class="text-gray-600 mt-3 max-w-3xl mx-auto">Elige los módulos que mejor se adapten a tu organización. Todos incluyen reporte y evidencias.</p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <article class="bg-white rounded-3xl shadow-lg border border-accent/20 overflow-hidden hover:shadow-xl transition">
+          <div class="h-40 bg-cover bg-center" style="background-image:url('images/jornada-salud.webp');"></div>
+          <div class="p-6">
+            <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900 mb-2">
+              <i data-lucide="heart-pulse" class="w-6 h-6 text-accent"></i>
+              <span>Jornadas de Salud</span>
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm">Tamizajes visuales, PA, glucometría, IMC, consejería y promoción de hábitos saludables.</p>
+            <a href="https://wa.me/573224064354?text=Quiero%20cotizar%20Jornadas%20de%20Salud"
+               class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
+              <i data-lucide="message-circle"></i> Cotizar
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-3xl shadow-lg border border-accent/20 overflow-hidden hover:shadow-xl transition">
+          <div class="h-40 bg-cover bg-center" style="background-image:url('images/pausas-activas.webp');"></div>
+          <div class="p-6">
+            <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900 mb-2">
+                <i data-lucide="move" class="w-6 h-6 text-accent"></i>
+                <span>Pausas Activas</span>
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm">Rutinas guiadas para reducir fatiga, prevenir lesiones y mejorar el foco del equipo.</p>
+            <a href="https://wa.me/573224064354?text=Quiero%20cotizar%20Pausas%20Activas"
+               class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
+              <i data-lucide="message-circle"></i> Cotizar
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-3xl shadow-lg border border-accent/20 overflow-hidden hover:shadow-xl transition">
+          <div class="h-40 bg-cover bg-center" style="background-image:url('images/ergonomia.webp');"></div>
+          <div class="p-6">
+            <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900 mb-2">
+                <i data-lucide="armchair" class="w-6 h-6 text-accent"></i>
+                <span>Ergonomía</span>
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm">Evaluación y adecuación ergonómica, recomendaciones y capacitación práctica en puesto de trabajo.</p>
+            <a href="https://wa.me/573224064354?text=Quiero%20cotizar%20Ergonom%C3%ADa"
+               class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
+              <i data-lucide="message-circle"></i> Cotizar
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-3xl shadow-lg border border-accent/20 overflow-hidden hover:shadow-xl transition">
+          <div class="h-40 bg-cover bg-center" style="background-image:url('images/salud-mental.webp');"></div>
+          <div class="p-6">
+            <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900 mb-2">
+                <i data-lucide="brain-circuit" class="w-6 h-6 text-accent"></i>
+                <span>Salud Mental</span>
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm">Gestión del estrés, mindfulness, alimentación consciente y prevención de consumo.</p>
+            <a href="https://wa.me/573224064354?text=Quiero%20cotizar%20Salud%20Mental"
+               class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
+              <i data-lucide="message-circle"></i> Cotizar
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lugar" class="pt-4 pb-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between mb-8">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900">Centro La Gran Cumbre</h2>
+        <span class="inline-block mt-4 md:mt-0 px-3 py-1 text-xs font-semibold uppercase rounded-full bg-accent text-white">
+          Tena, Cundinamarca
+        </span>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-3">
+          <div class="flex items-center gap-2 mb-4">
+            <button data-tab="fotos" class="tab-btn px-4 py-2 rounded-full bg-accent text-white font-medium transition">Fotos</button>
+            <button data-tab="mapa"  class="tab-btn px-4 py-2 rounded-full bg-white text-gray-800 border border-accent/40 hover:bg-accent/10 transition">Mapa</button>
+            <a href="https://maps.google.com/?q=La+Gran+Via,+Tena,+Cundinamarca" target="_blank"
+               class="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/40 text-gray-800 hover:bg-accent/10 transition">
+              <i data-lucide="navigation" class="w-4 h-4"></i> Cómo llegar
+            </a>
+          </div>
+
+          <div id="tab-fotos" class="tab-pane">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+              <button class="thumb group overflow-hidden rounded-xl relative h-44 md:h-48" data-index="0">
+                <img src="images/finca1.webp" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" alt="Foto 1">
+              </button>
+              <button class="thumb group overflow-hidden rounded-xl relative h-44 md:h-48" data-index="1">
+                <img src="images/finca2.webp" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" alt="Foto 2">
+              </button>
+              <button class="thumb group overflow-hidden rounded-xl relative h-44 md:h-48" data-index="2">
+                <img src="images/finca3.webp" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" alt="Foto 3">
+              </button>
+              <button class="thumb group overflow-hidden rounded-xl relative h-44 md:h-48" data-index="3">
+                <img src="images/finca4.webp" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" alt="Foto 4">
+              </button>
+              <button class="thumb group overflow-hidden rounded-xl relative h-44 md:h-48" data-index="4">
+                <img src="images/finca5.webp" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" alt="Foto 5">
+              </button>
+              <button class="thumb group overflow-hidden rounded-xl relative h-44 md:h-48" data-index="5">
+                <img src="images/finca6.webp" class="w-full h-full object-cover transition duration-300 group-hover:scale-110" alt="Foto 6">
+              </button>
+            </div>
+          </div>
+
+          <div id="tab-mapa" class="tab-pane hidden">
+            <div class="bg-white rounded-3xl shadow-lg border border-accent/20 p-3">
+              <div class="w-full h-[450px] rounded-2xl overflow-hidden">
+                  <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.393075406662!2d-74.394444!3d4.633333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM4KwMzgnMDAuMCJOIDc0wrAyMyo0MC4wIlc!5e0!3m2!1ses!2sco!4v1600000000000!5m2!1ses!2sco"
+                  width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-2">
+          <div class="relative bg-gray-50 rounded-3xl shadow-lg border border-accent/20 p-8">
+            <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Un espacio para tu equipo</h3>
+            <p class="text-gray-600 mb-6">
+              Realiza tus actividades de bienestar, integraciones y talleres en un ambiente natural y cómodo.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-3 py-1 rounded-full text-sm bg-accent/10 text-accent border border-accent/30">Zona verde</span>
+              <span class="px-3 py-1 rounded-full text-sm bg-accent/10 text-accent border border-accent/30">Piscina</span>
+              <span class="px-3 py-1 rounded-full text-sm bg-accent/10 text-accent border border-accent/30">Salón múltiple</span>
+            </div>
+
+            <h4 class="font-semibold text-gray-800 mb-3">Comodidades:</h4>
+            <ul class="space-y-2 text-gray-700 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="bed-double"  class="w-5 h-5 text-accent"></i> Alojamiento opcional</li>
+              <li class="flex items-center gap-2"><i data-lucide="utensils"    class="w-5 h-5 text-accent"></i> Cocina equipada</li>
+              <li class="flex items-center gap-2"><i data-lucide="wifi"        class="w-5 h-5 text-accent"></i> Wi-Fi</li>
+              <li class="flex items-center gap-2"><i data-lucide="car"         class="w-5 h-5 text-accent"></i> Parqueadero</li>
+            </ul>
+
+            <div class="mt-2">
+              <h4 class="font-semibold text-gray-800 mb-1">Ubicación:</h4>
+              <p class="text-gray-700">La Gran Vía, Tena, Cundinamarca.</p>
+            </div>
+
+            <a href="https://wa.me/573224064354?text=Hola,%20quiero%20reservar%20el%20Centro%20La%20Gran%20Cumbre%20para%20un%20programa%20de%20Bienestar"
+               class="mt-6 inline-flex items-center gap-2 w-full justify-center px-6 py-3 bg-accent text-white font-semibold rounded-full hover:bg-yellow-600 transition">
+              <i data-lucide="message-circle"></i> Reservar Espacio
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div id="lb" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-[100] hidden transition-opacity duration-300">
+    <button id="lb-close" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white z-10">
+      <i data-lucide="x"></i>
+    </button>
+    <button id="lb-prev"  class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white z-10">
+      <i data-lucide="chevron-left"></i>
+    </button>
+    <button id="lb-next"  class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white z-10">
+      <i data-lucide="chevron-right"></i>
+    </button>
+    <div class="w-full h-full flex items-center justify-center p-6">
+      <img id="lb-img" src="" alt="Vista" class="max-h-full max-w-full rounded-2xl shadow-2xl">
+    </div>
+  </div>
+
+  <section class="relative py-20 bg-gray-900 text-white">
+    <div class="absolute inset-0">
+      <img src="images/bg_3.webp"  alt="" class="w-full h-full object-cover hidden md:block">
+      <img src="images/bg_3v2.webp" alt="" class="w-full h-full object-cover md:hidden">
+      <div class="absolute inset-0 bg-black/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+      <span class="inline-block px-3 py-1 text-xs font-semibold uppercase bg-accent text-white rounded-full">Cumbre Colombia</span>
+      <h2 class="mt-4 text-3xl md:text-5xl font-extrabold text-white">Impacto de Nuestros Programas</h2>
+
+      <div class="grid md:grid-cols-3 gap-10 mt-12">
+        <div>
+          <span class="block text-5xl font-extrabold text-accent counter" data-target="8">0</span>
+          <p class="mt-2 text-lg font-medium text-white">Años de Experiencia</p>
+        </div>
+        <div>
+          <span class="block text-5xl font-extrabold text-accent counter" data-target="74589">0</span>
+          <p class="mt-2 text-lg font-medium text-white">Personas Capacitadas</p>
+        </div>
+        <div>
+          <span class="block text-5xl font-extrabold text-accent counter" data-target="70234">0</span>
+          <p class="mt-2 text-lg font-medium text-white">Evaluaciones de Salud</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <footer class="w-full bg-white text-gray-800 border-t border-gray-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto py-12">
+
+      <div class="flex justify-center mb-10">
+        <a href="index">
+          <img src="images/logon.webp" alt="Cumbre Colombia" class="h-14 w-auto">
+        </a>
+      </div>
+
+      <ul class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-lg font-medium border-b border-gray-200 pb-8 mb-8">
+        <li><a href="Alturas" class="hover:text-green-600 transition">Cursos</a></li>
+        <li><a href="Certificados" class="hover:text-green-600 transition">Certificados</a></li>
+        <li><a href="contacto" class="hover:text-green-600 transition">Contacto</a></li>
+        <li><a href="http://somos.cumbrecolombia.com/login.html" class="hover:text-green-600 transition">Iniciar Sesión</a></li>
+      </ul>
+
+      <div class="mb-12">
+        <p class="text-center text-sm font-bold uppercase tracking-widest text-gray-400 mb-8">Empresas y Entidades que nos Avalan</p>
+        
+        <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-10 opacity-90">
+          
+          <div class="flex flex-col items-center">
+            <img src="images/ministerio.png" alt="Ministerio del Trabajo" class="h-14 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">RESOLUCIÓN 4272 Y 0491</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.16" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.16 (2016)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.18" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.18 (2017)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC UNE-EN 795" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">UNE-EN 795<br>(2012)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/bureau.png" alt="Bureau Veritas" class="h-20 w-auto object-contain">
+            <div class="h-8"></div> 
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/onac.png" alt="ONAC Acreditado" class="h-12 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">ISO/IEC 17020:2012</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="text-center mb-10 space-y-2">
+        <p class="text-base">Email: <a href="mailto:info@cumbrecolombia.com" class="text-green-600 hover:underline">info@cumbrecolombia.com</a></p>
+        <p class="text-base">Teléfono: <a href="tel:+573013829000" class="text-green-600 hover:underline">301 3829000</a></p>
+        <p class="text-base"><strong>Direcciones:</strong></p>
+        <p class="text-gray-600 text-sm md:text-base">Cl. 71 #21-44, Bogotá | Cl. 21 #68-56, Bogotá | Cra. 33 #44-47, Barranquilla</p>
+      </div>
+
+      <div class="flex space-x-8 justify-center mb-8">
+        <a href="https://www.tiktok.com/@cumbrecolombia" target="_blank"><img src="images/titkok.webp" alt="TikTok" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.instagram.com/cumbrecolombia/" target="_blank"><img src="images/icoinstagram.webp" alt="Instagram" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.facebook.com/CumbreCol" target="_blank"><img src="images/ifacebook.webp" alt="Facebook" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.youtube.com/channel/UCPEqiSVT7RAzHO5mQOOQDyw" target="_blank"><img src="images/yutu.webp" alt="YouTube" class="h-8 w-8 hover:scale-110 transition"></a>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 pt-8 border-t border-gray-100">
+        &copy; 2024 Cumbre Colombia - Todos los derechos reservados. <br>
+        Diseñado por <span class="font-semibold text-green-600">Aw Design</span>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    // 1. Cargar Header
+    document.addEventListener("DOMContentLoaded", function() {
+      fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header-placeholder').innerHTML = data;
+          if (window.lucide) lucide.createIcons();
+        })
+        .catch(e => console.error("Error header:", e));
+    });
+
+    // 2. Ocultar Loader
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('ftco-loader');
+      if (loader) loader.classList.add('hidden');
+    });
+
+    // 3. Tabs Logic (Fotos / Mapa)
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = { fotos: document.getElementById('tab-fotos'), mapa: document.getElementById('tab-mapa') };
+    
+    if(tabBtns.length > 0 && panes.fotos && panes.mapa) {
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            
+            // Reset botones
+            tabBtns.forEach(b => {
+              b.classList.remove('bg-accent','text-white');
+              b.classList.add('bg-white','text-gray-800','border','border-accent/40','hover:bg-accent/10');
+            });
+            // Activar botón clickeado
+            btn.classList.add('bg-accent','text-white');
+            btn.classList.remove('bg-white','text-gray-800','border','border-accent/40','hover:bg-accent/10');
+
+            // Mostrar panel
+            Object.values(panes).forEach(p => p.classList.add('hidden'));
+            if(panes[target]) {
+              panes[target].classList.remove('hidden');
+            }
+          });
+        });
+    }
+
+    // 4. Lightbox Simple (Galería)
+    const images = [
+      'images/finca1.webp','images/finca2.webp','images/finca3.webp','images/finca4.webp',
+      'images/finca5.webp','images/finca6.webp','images/finca7.webp','images/fincawa2.webp'
+    ];
+    let current = 0;
+    const lb    = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
+
+    function openLB(i){ current=parseInt(i, 10); lbImg.src=images[current]; lb.classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+    function closeLB(){ lb.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+    function nextLB(){ current=(current+1)%images.length; lbImg.src=images[current]; }
+    function prevLB(){ current=(current-1+images.length)%images.length; lbImg.src=images[current]; }
+
+    document.querySelectorAll('.thumb').forEach(el=>{
+      el.addEventListener('click', ()=>openLB(el.dataset.index));
+    });
+    
+    const lbClose = document.getElementById('lb-close');
+    const lbNext = document.getElementById('lb-next');
+    const lbPrev = document.getElementById('lb-prev');
+    
+    if(lbClose) lbClose.addEventListener('click', closeLB);
+    if(lbNext) lbNext.addEventListener('click', nextLB);
+    if(lbPrev) lbPrev.addEventListener('click', prevLB);
+    if(lb) lb.addEventListener('click', e=>{ if(e.target===lb) closeLB(); });
+
+    document.addEventListener('keydown', e=>{
+      if(!lb || lb.classList.contains('hidden')) return;
+      if(e.key==='Escape') closeLB();
+      if(e.key==='ArrowRight') nextLB();
+      if(e.key==='ArrowLeft')  prevLB();
+    });
+
+    // 5. WhatsApp Chat
+    function toggleHelp(e) {
+      e.preventDefault();
+      document.getElementById("helpModal").classList.toggle("show");
+    }
+    try {
+      lottie.loadAnimation({
+        container: document.getElementById('whatsappAnim'),
+        renderer: 'svg', loop: true, autoplay: true, path: 'whatsapp.json'
+      });
+    } catch(e) {}
+
+    // 6. Contadores
+    const counters = document.querySelectorAll('.counter');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ 
+            const el = entry.target;
+            const target = +el.getAttribute('data-target');
+            let count = 0;
+            const inc = Math.ceil(target / 100);
+            const timer = setInterval(() => {
+                count += inc;
+                if(count >= target) { count = target; clearInterval(timer); }
+                el.innerText = count.toLocaleString();
+            }, 20);
+            observer.unobserve(el);
+        }
+      });
+    });
+    counters.forEach(c=>observer.observe(c));
+
+    // 7. Inicializar Iconos
+    lucide.createIcons();
+  </script>
+</body>
+</html>

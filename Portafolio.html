@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5RVHB936');</script>
+  <title>Portafolio y Equipo | Cumbre Colombia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Explore nuestro portafolio de servicios y conozca al equipo de expertos de Cumbre Colombia.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+  <script src="js/navbar-modal.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* WhatsApp Button Styles */
+    .whatsapp-button {
+      position: fixed; bottom: 90px; right: 20px; z-index: 1001; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      background: none; width: 88px; height: 88px; border-radius: 50%;
+    }
+    #whatsappAnim { width: 85px; height: 85px; }
+    .help-window {
+      position: fixed; bottom: 90px; right: 20px; width: 320px; background: #fff;
+      border-radius: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 999;
+      display: none; flex-direction: column; max-height: 80vh; border: 2px solid #25d366;
+    }
+    .help-window.show { display: flex; }
+    .help-header {
+      background: #25d366; padding: 15px; font-weight: bold; display: flex;
+      justify-content: space-between; color: white; border-radius: 14px 14px 0 0;
+    }
+    .help-options li a { display: block; padding: 12px 15px; border-bottom: 1px solid #eee; color: #333; }
+    .help-options li a:hover { background-color: #f0fdf4; color: #25d366; }
+
+    @media (max-width:768px){
+      .whatsapp-button{bottom:110px;right:10px}
+      .help-window{width:85%;right:7%;bottom:150px;max-height:70vh}
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RVHB936" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div class="whatsapp-button" onclick="toggleHelp(event)" title="Contacta con un asesor">
+    <div id="whatsappAnim"></div>
+  </div>
+
+  <div id="helpModal" class="help-window">
+    <div class="help-header">
+      <span>¿En qué podemos ayudarte?</span>
+      <button onclick="toggleHelp(event)" class="text-white font-bold text-lg">✕</button>
+    </div>
+    <ul class="help-options">
+      <li><a href="https://wa.me/573224064354?text=Info%20Exámenes%20Médicos" target="_blank">1. Examen Médico</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Curso%20Alturas" target="_blank">2. Curso en Alturas</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Espacios%20Confinados" target="_blank">3. Espacios Confinados</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Equipos" target="_blank">4. Inspección de Equipos</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Anclajes" target="_blank">5. Instalación de Anclajes</a></li>
+      <li><a href="https://wa.me/573224064354?text=Descargar%20Certificados" target="_blank">6. Descargar Certificados</a></li>
+      <li><a href="https://wa.me/573224064354?text=Asesor" target="_blank">7. Asesor</a></li>
+    </ul>
+  </div>
+
+  <div id="header-placeholder"></div>
+
+  <section class="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 pt-32 pb-16 md:pt-40 md:pb-24 flex items-center justify-center overflow-hidden">
+    
+    <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse animation-delay-2000"></div>
+    </div>
+
+    <div class="relative z-10 text-center text-white max-w-4xl px-6">
+      <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-sm font-semibold tracking-wider mb-6">
+        EXPERIENCIA Y CALIDAD
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6">
+        Nuestro Portafolio de Servicios
+      </h1>
+      <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
+        Explore nuestra gama completa de soluciones en seguridad, salud y bienestar. Descubra por qué somos líderes en el sector.
+      </p>
+      
+      <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#portafolio-digital" class="px-8 py-4 bg-white text-blue-900 font-bold rounded-full shadow-lg hover:bg-blue-50 hover:scale-105 transition transform">
+          Ver Catálogo Digital
+        </a>
+        <a href="contacto" class="px-8 py-4 border border-white/30 bg-white/10 backdrop-blur-sm text-white font-bold rounded-full hover:bg-white/20 transition">
+          Contactar Asesor
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="portafolio-digital" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900">Catálogo Interactivo</h2>
+            <p class="text-gray-500 mt-2">Navega por nuestras páginas y conoce todo lo que ofrecemos.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+            <div class="bg-gray-100 border-b border-gray-200 p-3 flex items-center gap-2">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="mx-auto bg-gray-200 px-4 py-1 rounded-md text-xs text-gray-500 font-mono">
+                    portafolio-cumbre-colombia.pdf
+                </div>
+            </div>
+            
+            <div class="aspect-video relative w-full h-[600px] md:h-[700px]">
+                <iframe 
+                    class="absolute top-0 left-0 w-full h-full"
+                    src="https://online.fliphtml5.com/dwctv/jifw/"  
+                    seamless="seamless" 
+                    scrolling="no" 
+                    frameborder="0" 
+                    allowtransparency="true" 
+                    allowfullscreen="true">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-gray-600 mb-4">¿Prefieres tener el archivo?</p>
+            <a href="https://online.fliphtml5.com/dwctv/jifw/" target="_blank" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:underline">
+                <i data-lucide="external-link" class="w-4 h-4"></i> Abrir en pestaña nueva
+            </a>
+        </div>
+    </div>
+  </section>
+
+<footer class="w-full bg-white text-gray-800 border-t border-gray-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto py-12">
+
+      <div class="flex justify-center mb-10">
+        <a href="index">
+          <img src="images/logon.webp" alt="Cumbre Colombia" class="h-14 w-auto">
+        </a>
+      </div>
+
+      <ul class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-lg font-medium border-b border-gray-200 pb-8 mb-8">
+        <li><a href="Alturas" class="hover:text-green-600 transition">Cursos</a></li>
+        <li><a href="Certificados" class="hover:text-green-600 transition">Certificados</a></li>
+        <li><a href="contacto" class="hover:text-green-600 transition">Contacto</a></li>
+        <li><a href="http://somos.cumbrecolombia.com/login.html" class="hover:text-green-600 transition">Iniciar Sesión</a></li>
+      </ul>
+
+      <div class="mb-12">
+        <p class="text-center text-sm font-bold uppercase tracking-widest text-gray-400 mb-8">Empresas y Entidades que nos Avalan</p>
+        
+        <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-10 opacity-90">
+          
+          <div class="flex flex-col items-center">
+            <img src="images/ministerio.png" alt="Ministerio del Trabajo" class="h-14 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">RESOLUCIÓN 4272 Y 0491</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.16" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.16 (2016)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.18" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.18 (2017)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC UNE-EN 795" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">UNE-EN 795<br>(2012)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/bureau.png" alt="Bureau Veritas" class="h-20 w-auto object-contain">
+            <div class="h-8"></div> 
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/onac.png" alt="ONAC Acreditado" class="h-12 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">ISO/IEC 17020:2012</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="text-center mb-10 space-y-2">
+        <p class="text-base">Email: <a href="mailto:info@cumbrecolombia.com" class="text-green-600 hover:underline">info@cumbrecolombia.com</a></p>
+        <p class="text-base">Teléfono: <a href="tel:+573013829000" class="text-green-600 hover:underline">301 3829000</a></p>
+        <p class="text-base"><strong>Direcciones:</strong></p>
+        <p class="text-gray-600 text-sm md:text-base">Cl. 71 #21-44, Bogotá | Cl. 21 #68-56, Bogotá | Cra. 33 #44-47, Barranquilla</p>
+      </div>
+
+      <div class="flex space-x-8 justify-center mb-8">
+        <a href="https://www.tiktok.com/@cumbrecolombia" target="_blank"><img src="images/titkok.webp" alt="TikTok" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.instagram.com/cumbrecolombia/" target="_blank"><img src="images/icoinstagram.webp" alt="Instagram" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.facebook.com/CumbreCol" target="_blank"><img src="images/ifacebook.webp" alt="Facebook" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.youtube.com/channel/UCPEqiSVT7RAzHO5mQOOQDyw" target="_blank"><img src="images/yutu.webp" alt="YouTube" class="h-8 w-8 hover:scale-110 transition"></a>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 pt-8 border-t border-gray-100">
+        &copy; 2024 Cumbre Colombia - Todos los derechos reservados. <br>
+        Diseñado por <span class="font-semibold text-green-600">Aw Design</span>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    // 1. Cargar Header
+    document.addEventListener("DOMContentLoaded", function() {
+      fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header-placeholder').innerHTML = data;
+          if (window.lucide) lucide.createIcons();
+        })
+        .catch(e => console.error("Error header:", e));
+    });
+
+    // 2. WhatsApp Chat
+    function toggleHelp(e) {
+      e.preventDefault();
+      document.getElementById("helpModal").classList.toggle("show");
+    }
+    try {
+      lottie.loadAnimation({
+        container: document.getElementById('whatsappAnim'),
+        renderer: 'svg', loop: true, autoplay: true, path: 'whatsapp.json'
+      });
+    } catch(e) {}
+
+    // 3. Iconos
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5RVHB936');</script>
+  <title>Exámenes Cumbre</title>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Abril+Fatface" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="js/navbar-modal.js"></script>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+</head> <body class="font-sans text-gray-800">
+  
+<div class="whatsapp-button" onclick="toggleHelp(event)">
+  <div id="whatsappAnim"></div>
+</div>
+
+<div id="helpModal" class="help-window">
+  <div class="help-header">
+    <span>¿En qué podemos ayudarte?</span>
+    <button class="close-button" onclick="toggleHelp(event)">✕</button>
+  </div>
+  <ul class="help-options">
+    <li><a href="https://wa.me/573224064354?text=Quiero%20más%20información%20sobre%20exámenes%20médicos" target="_blank">1. Examen Médico</a></li>
+    <li><a href="https://wa.me/573224064354?text=Quiero%20información%20sobre%20el%20curso%20en%20alturas" target="_blank">2. Curso en Alturas</a></li>
+    <li><a href="https://wa.me/573224064354?text=Solicito%20información%20sobre%20espacios%20confinados" target="_blank">3. Espacios Confinados</a></li>
+    <li><a href="https://wa.me/573224064354?text=Quiero%20inspección%20de%20equipos" target="_blank">4. Inspección de Equipos</a></li>
+    <li><a href="https://wa.me/573224064354?text=Información%20sobre%20instalación%20de%20anclajes" target="_blank">5. Instalación de Anclajes</a></li>
+    <li><a href="https://wa.me/573224064354?text=Necesito%20descargar%20certificados" target="_blank">6. Descargar Certificados</a></li>
+    <li><a href="https://wa.me/573224064354?text=Programación%20Barranquilla" target="_blank">7. Programación Barranquilla</a></li>
+    <li><a href="https://wa.me/573224064354?text=Quiero%20hablar%20con%20un%20asesor" target="_blank">8. Asesor</a></li>
+  </ul>
+</div>
+
+<style>
+
+      .menu {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu {
+      margin-top: 20px; 
+    }
+
+    .menu a {
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .examenes { background-color: #3b82f6; }
+    .alturas { background-color: #f97316; }
+    .confinados { background-color: #10b981; }
+    .equipos { background-color: #ef4444; }
+    .anclajes { background-color: #facc15; }
+    .andamios { background-color: #6b7280; }
+    .bienestar { background-color: #000000; }
+    .empleo { background-color: #1e3a8a; }
+    .arl { background-color: #047857; }
+
+    @media (min-width: 768px) {
+      .menu a {
+        font-size: 14px;
+      }
+    }
+
+/* (Tu código de estilos del chat de WhatsApp va aquí...) */
+.whatsapp-button {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 1001;
+  cursor: pointer;
+  animation: pulse 1.3s infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+}
+#whatsappAnim { width: 85px; height: 85px; }
+.help-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  max-height: 80vh;
+  animation: slideIn 0.3s ease-out;
+  overflow-y: auto;
+  border: 2px solid #25d366;
+}
+.help-window.show { display: flex; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.help-header {
+  background: #25d366;
+  padding: 20px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 16px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  text-transform: uppercase;
+}
+.close-button {
+  background: #fff;
+  border: 2px solid #25d366;
+  color: #25d366;
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.close-button:hover { background: #25d366; color: #fff; }
+.help-options { list-style: none; padding: 0; margin: 0; }
+.help-options li { border-bottom: 1px solid #f1f1f1; }
+.help-options li a {
+  display: block;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 15px;
+}
+.help-options li a:hover { background-color: #25d366; color: #fff !important; }
+</style>
+
+
+<div id="header-placeholder"></div>
+  
+
+<section class="relative h-screen flex items-center justify-center bg-cover bg-center" 
+  style="background-image: url('images/banner examanes.jpg');">
+<div class="absolute inset-0 bg-gradient-to-r from-cyan-400/60 to-transparent"></div>
+
+  <div class="relative z-10 text-left max-w-3xl px-6">
+    <p class="uppercase tracking-wider text-sm text-white mb-2"></p>
+    <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6">Exámenes Médicos Ocupacionales</h1>
+    <p class="text-white text-lg mb-6">
+      IPS habilitada en salud ocupacional: alturas, espacios confinados, paraclínicos, laboratorio y jornadas extramurales.
+    </p>
+    
+    <div class="flex space-x-4">
+      <a href="https://wa.me/573224064354" class="px-6 py-3 bg-white text-gray-800 font-semibold rounded-md hover:bg-gray-100">Agendar por WhatsApp</a>
+      <a href="#servicios" class="px-6 py-3 border border-white text-white rounded-md hover:bg-white hover:text-gray-800">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ✅ SECCIÓN INFORMATIVA MODERNA (igual que tu código) -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="flex justify-center">
+        <div class="relative w-80 h-80">
+          <img src="images/ipscumbre.webp" alt="IPS Cumbre"
+               class="w-full h-full object-cover rounded-full shadow-lg border-4 border-green-500">
+          <div class="absolute -top-4 -left-4 w-20 h-20 bg-green-100 rounded-full animate-pulse opacity-70"></div>
+        </div>
+      </div>
+      <div class="text-center">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 leading-snug">
+          Laboratorio Clínico, <br> Paraclínicos, Jornadas Extramurales
+        </h2>
+        <p class="mt-6 text-lg text-gray-600">
+          Somos especializados y habilitados en salud ocupacional, con enfoque en exámenes médicos para trabajo en alturas, espacios confinados y más.
+        </p>
+   
+      </div>
+    </div>
+  </section>
+
+  
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-16 leading-tight">
+      Con énfasis en
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <div class="bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+        
+        <div class="bg-blue-600 text-white font-bold text-center py-4 px-6">
+          ÉNFASIS EN ALTURAS
+        </div>
+        
+        <img src="images/ALTURAS.webp" alt="Énfasis en Alturas" class="w-full h-48 object-cover">
+        
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex-grow">
+            <h4 class="text-sm font-semibold text-blue-600 mb-2">Descripción</h4>
+            <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+              Visiometría u Optometría. Audiometría simple o clínica. Exámenes de laboratorio como perfil lipídico, colesterol, glicemia (glucosa, azúcar).
+            </p>
+          </div>
+          
+          <a href="https://wa.me/573224064354?text=Quiero%20agendar%20ex%C3%A1men%20de%20Alturas" target="_blank"
+             class="mt-auto block w-full text-center bg-blue-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-all duration-300">
+            AGENDAR AHORA
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+        
+        <div class="bg-blue-600 text-white font-bold text-center py-4 px-6">
+          ESPACIOS CONFINADOS
+        </div>
+        
+        <img src="images/ESPACIO-CONFINADO-IPS (1).webp" alt="Espacios Confinados" class="w-full h-48 object-cover">
+        
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex-grow">
+            <h4 class="text-sm font-semibold text-blue-600 mb-2">Descripción</h4>
+            <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+              Examen médico general con énfasis en Alturas y Espacios Confinados. Espirometría, Audiometría, Visiometría.
+            </p>
+          </div>
+          
+          <a href="https://wa.me/573224064354?text=Quiero%20agendar%20ex%C3%A1men%20de%20Espacios%20Confinados" target="_blank"
+             class="mt-auto block w-full text-center bg-blue-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-all duration-300">
+            AGENDAR AHORA
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+        
+        <div class="bg-blue-600 text-white font-bold text-center py-4 px-6">
+          ADMINISTRATIVO
+        </div>
+        
+        <img src="images/ADMIN.webp" alt="Administrativo" class="w-full h-48 object-cover">
+        
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex-grow">
+            <h4 class="text-sm font-semibold text-blue-600 mb-2">Descripción</h4>
+            <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+              Exámenes médicos ocupacionales con énfasis osteomuscular, Visiometría y Audiometría.
+            </p>
+          </div>
+          
+          <a href="https://wa.me/573224064354?text=Quiero%20agendar%20ex%C3%A1men%20Administrativo" target="_blank"
+             class="mt-auto block w-full text-center bg-blue-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-all duration-300">
+            AGENDAR AHORA
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+        
+        <div class="bg-blue-600 text-white font-bold text-center py-4 px-6">
+          CONDUCTOR
+        </div>
+        
+        <img src="images/CONDUCTOR.webp" alt="Conductor" class="w-full h-48 object-cover">
+        
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex-grow">
+            <h4 class="text-sm font-semibold text-blue-600 mb-2">Descripción</h4>
+            <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+              Visiometría, Psicología, Coordinación motriz, Audiometría, Medicina General.
+            </p>
+          </div>
+          
+          <a href="https://wa.me/573224064354?text=Quiero%20agendar%20ex%C3%A1men%20de%20Conductor" target="_blank"
+             class="mt-auto block w-full text-center bg-blue-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition-all duration-300">
+            AGENDAR AHORA
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-16 leading-tight">
+      Recomendaciones para exámenes médicos ocupacionales
+    </h2>
+
+    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-12">
+      <div class="flex-shrink-0 relative w-64 h-64 lg:w-80 lg:h-80 bg-blue-100 rounded-full flex items-center justify-center overflow-hidden shadow-xl">
+        <img src="images/DOC REDONDO.webp" alt="Asesoramiento" class="absolute inset-0 w-full h-full object-cover rounded-full">
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow">
+        
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-100 flex flex-col items-start hover:shadow-xl transition-shadow duration-300">
+          <div class="flex items-center mb-4">
+            <div class="p-3 bg-blue-500 rounded-full text-white mr-4">
+              <i data-lucide="person-standing" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">ALTURAS Y/O CONFINADOS</h3>
+          </div>
+          <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+            <li>Venir en ayunas mín. de 5 horas y máx. de 8 horas.</li>
+            <li>Traer corrección óptica y/o auditiva (si aplica) y sus respectivos soportes.</li>
+            <li>En caso de tomar medicamentos, HACERLO (continuar tomándolos).</li>
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-100 flex flex-col items-start hover:shadow-xl transition-shadow duration-300">
+          <div class="flex items-center mb-4">
+            <div class="p-3 bg-indigo-500 rounded-full text-white mr-4">
+              <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">KHO</h3>
+          </div>
+          <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+            <li>Uñas sin esmaltado.</li>
+            <li>Muestra coprológica de la mañana o última de la noche.</li>
+            <li>(Añadir más si es necesario, por ejemplo: No ingerir alimentos con colorantes, etc.)</li>
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-100 flex flex-col items-start hover:shadow-xl transition-shadow duration-300">
+          <div class="flex items-center mb-4">
+            <div class="p-3 bg-green-500 rounded-full text-white mr-4">
+              <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">ELECTROCARDIOGRAMA</h3>
+          </div>
+          <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+            <li>Pecho rasurado.</li>
+            <li>No haber consumido bebidas energizantes en las últimas 8 horas.</li>
+            <li>No estar en ayunas.</li>
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-100 flex flex-col items-start hover:shadow-xl transition-shadow duration-300">
+          <div class="flex items-center mb-4">
+            <div class="p-3 bg-orange-500 rounded-full text-white mr-4">
+              <i data-lucide="user-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">POST INCAPACIDAD</h3>
+          </div>
+          <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+            <li>Traer historia clínica COMPLETA.</li>
+            <li>Traer tratamiento por especialistas (si aplica).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<footer class="w-full bg-white text-gray-800 border-t border-gray-200">
+  </footer>
+
+
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RVHB936"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+
+<script>
+  
+  // --- 1. SCRIPT DEL CHAT DE WHATSAPP/LOTTIE ---
+  function toggleHelp(e) {
+    if (e) e.preventDefault();
+    document.getElementById("helpModal").classList.toggle("show");
+  }
+
+  lottie.loadAnimation({
+    container: document.getElementById('whatsappAnim'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'whatsapp.json' // Asegúrate que este archivo exista
+  });
+  
+  function sendWhatsAppMessage(service) {
+    const phoneNumber = "573224064354";
+    const message = `Hola, vengo de la página y quiero saber sobre el servicio de ${service}.`;
+    const url = `https.wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+
+  // --- 2. SCRIPT DE ANIMACIÓN NÚMEROS (CONTADOR) ---
+  function startCounters() {
+    const counters = document.querySelectorAll(".counter");
+    counters.forEach(counter => {
+      const target = +counter.getAttribute("data-number");
+      let count = 0;
+      const increment = target / 200; 
+
+      const updateCount = () => {
+        if (count < target) {
+          count = Math.ceil(count + increment);
+          counter.innerText = count > target ? target.toLocaleString() : Math.ceil(count).toLocaleString();
+          setTimeout(updateCount, 10); 
+        } else {
+          counter.innerText = target.toLocaleString();
+        }
+      };
+      updateCount();
+    });
+  }
+
+  // --- 3. SCRIPT PARA EL SCROLL (MODIFICADO) ---
+  function setupScrollHeader() {
+    let countersStarted = false;
+    
+    document.addEventListener("scroll", function () {
+      const header = document.getElementById("main-header");
+      const logo = document.getElementById("logo");
+      
+      // Lógica del Header (Corregida)
+      if (header && logo) { 
+        if (window.scrollY > 50) {
+          // ✅ YA NO AÑADIMOS "bg-white" AL HEADER
+          // header.classList.add("bg-white", "shadow-md"); // <-- LÍNEA ELIMINADA
+          logo.src = "images/Logoipsnegro.webp"; 
+        } else {
+          // ✅ YA NO QUITAMOS "bg-white" DEL HEADER
+          // header.classList.remove("bg-white", "shadow-md"); // <-- LÍNEA ELIMINADA
+          logo.src = "images/Logo-ips.webp"; 
+        }
+      }
+      
+      // Lógica para iniciar contadores al verlos
+      if (!countersStarted) {
+        const counterSection = document.querySelector(".counter");
+        if (counterSection) {
+          const rect = counterSection.getBoundingClientRect();
+          if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+            startCounters();
+            countersStarted = true;
+          }
+        }
+      }
+    });
+    
+    // Si los contadores están visibles al cargar la página, inícialos
+    if (!countersStarted) {
+        const counterSection = document.querySelector(".counter");
+        if (counterSection) {
+          const rect = counterSection.getBoundingClientRect();
+          if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+            startCounters();
+            countersStarted = true;
+          }
+        }
+      }
+  }
+
+  // --- 4. SCRIPT QUE CARGA EL HEADER (EL MÁS IMPORTANTE) ---
+  document.addEventListener("DOMContentLoaded", function() {
+    fetch('header.html') // Busca tu archivo header.html
+      .then(response => response.text()) // Lo convierte a texto
+      .then(data => {
+        // Pega el código de header.html dentro del <div>
+        document.getElementById('header-placeholder').innerHTML = data;
+        
+        // --- ¡CRÍTICO! ---
+        // Vuelve a llamar a los scripts que dependen del header
+        
+        setupScrollHeader(); // 1. Activa el script de scroll (ahora corregido)
+        lucide.createIcons(); // 2. Vuelve a crear los íconos del header
+      });
+  });
+
+  // --- 5. INICIALIZADOR DE ÍCONOS (PARA ÍCONOS FUERA DEL HEADER) ---
+  lucide.createIcons();
+
+</script>
+
+  <!-- ✅ TESTIMONIOS (diseño “cursos”, sin foto, en azul) -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900">Lo que dicen nuestros clientes</h2>
+        <p class="mt-3 text-gray-600 text-lg">Historias de quienes confiaron en Cumbre Colombia.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div class="bg-white rounded-2xl shadow-md p-6 border border-blue-100 hover:shadow-xl transition">
+          <p class="text-gray-700 italic">"La experiencia con su servicio fue excelente, cumplieron todas nuestras expectativas."</p>
+          <h4 class="mt-4 font-bold text-blue-600">Carlos Pérez</h4>
+          <span class="text-sm text-gray-500">Gerente, Empresa ABC</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-6 border border-blue-100 hover:shadow-xl transition">
+          <p class="text-gray-700 italic">"Su profesionalismo y atención al detalle nos ayudaron a mejorar significativamente nuestra seguridad."</p>
+          <h4 class="mt-4 font-bold text-blue-600">María Gómez</h4>
+          <span class="text-sm text-gray-500">Coordinadora de Seguridad, XYZ Ltda.</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-6 border border-blue-100 hover:shadow-xl transition">
+          <p class="text-gray-700 italic">"Recomiendo sus servicios a cualquiera que busque calidad y compromiso."</p>
+          <h4 class="mt-4 font-bold text-blue-600">Laura Méndez</h4>
+          <span class="text-sm text-gray-500">Cliente Satisfecho</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ SECCIÓN COUNTERS (igual, sin cambios) -->
+  <section class="relative py-20 bg-gray-900 text-white">
+    <div class="absolute inset-0">
+      <picture>
+        <source media="(max-width:768px)" srcset="images/bg_3v2.webp">
+        <img src="images/bg_3.webp" alt="Background" class="w-full h-full object-cover">
+      </picture>
+      <div class="absolute inset-0 bg-black/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+      <span class="text-blue-400 font-semibold uppercase tracking-wide">Cumbre Colombia</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-12 text-white">Nuestra Experiencia</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="flex flex-col items-center">
+          <strong class="text-5xl font-extrabold text-blue-400 counter" data-number="8">0</strong>
+          <span class="mt-2 text-lg font-medium text-white">Años de experiencia</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <strong class="text-5xl font-extrabold text-blue-400 counter" data-number="74589">0</strong>
+          <span class="mt-2 text-lg font-medium text-white">Personas capacitadas</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <strong class="text-5xl font-extrabold text-blue-400 counter" data-number="70234">0</strong>
+          <span class="mt-2 text-lg font-medium text-white">Exámenes médicos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ DESCARGA (sin cambios) -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-10">Descarga de Documento</h2>
+      <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition p-8">
+        <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-gray-100 text-3xl">📄</div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">Política de Seguridad del Paciente</h3>
+        <p class="text-gray-500 mb-6">Descarga el documento oficial en PDF con toda la información actualizada sobre la política de seguridad del paciente.</p>
+        <a href="PL-SIG-002 POLITICA DE SEGURIDAD DEL PACIENTE.pdf"
+           class="inline-block px-6 py-3 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-700 transition">
+          Descargar PDF
+        </a>
+      </div>
+    </div>
+  </section>
+
+<footer class="w-full bg-white text-gray-800 border-t border-gray-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto py-12">
+
+      <div class="flex justify-center mb-10">
+        <a href="index">
+          <img src="images/logon.webp" alt="Cumbre Colombia" class="h-14 w-auto">
+        </a>
+      </div>
+
+      <ul class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-lg font-medium border-b border-gray-200 pb-8 mb-8">
+        <li><a href="Alturas" class="hover:text-green-600 transition">Cursos</a></li>
+        <li><a href="Certificados" class="hover:text-green-600 transition">Certificados</a></li>
+        <li><a href="contacto" class="hover:text-green-600 transition">Contacto</a></li>
+        <li><a href="http://somos.cumbrecolombia.com/login.html" class="hover:text-green-600 transition">Iniciar Sesión</a></li>
+      </ul>
+
+      <div class="mb-12">
+        <p class="text-center text-sm font-bold uppercase tracking-widest text-gray-400 mb-8">Empresas y Entidades que nos Avalan</p>
+        
+        <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-10 opacity-90">
+          
+          <div class="flex flex-col items-center">
+            <img src="images/ministerio.png" alt="Ministerio del Trabajo" class="h-14 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">RESOLUCIÓN 4272 Y 0491</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.16" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.16 (2016)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.18" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.18 (2017)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC UNE-EN 795" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">UNE-EN 795<br>(2012)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/bureau.png" alt="Bureau Veritas" class="h-20 w-auto object-contain">
+            <div class="h-8"></div> 
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/onac.png" alt="ONAC Acreditado" class="h-12 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">ISO/IEC 17020:2012</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="text-center mb-10 space-y-2">
+        <p class="text-base">Email: <a href="mailto:info@cumbrecolombia.com" class="text-green-600 hover:underline">info@cumbrecolombia.com</a></p>
+        <p class="text-base">Teléfono: <a href="tel:+573013829000" class="text-green-600 hover:underline">301 3829000</a></p>
+        <p class="text-base"><strong>Direcciones:</strong></p>
+        <p class="text-gray-600 text-sm md:text-base">Cl. 71 #21-44, Bogotá | Cl. 21 #68-56, Bogotá | Cra. 33 #44-47, Barranquilla</p>
+      </div>
+
+      <div class="flex space-x-8 justify-center mb-8">
+        <a href="https://www.tiktok.com/@cumbrecolombia" target="_blank"><img src="images/titkok.webp" alt="TikTok" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.instagram.com/cumbrecolombia/" target="_blank"><img src="images/icoinstagram.webp" alt="Instagram" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.facebook.com/CumbreCol" target="_blank"><img src="images/ifacebook.webp" alt="Facebook" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.youtube.com/channel/UCPEqiSVT7RAzHO5mQOOQDyw" target="_blank"><img src="images/yutu.webp" alt="YouTube" class="h-8 w-8 hover:scale-110 transition"></a>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 pt-8 border-t border-gray-100">
+        &copy; 2024 Cumbre Colombia - Todos los derechos reservados. <br>
+        Diseñado por <span class="font-semibold text-green-600">Aw Design</span>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RVHB936"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+   
+</body>
+
+</html>

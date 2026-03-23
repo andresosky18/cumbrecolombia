@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5RVHB936');</script>
+  <title>Cumbre Colombia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.14/lottie.min.js"></script>
+  <script src="js/navbar-modal.js"></script>
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Abril+Fatface" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <style>
+    /* Loader */
+    #ftco-loader {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: #ffffff; z-index: 99999;
+      display: flex; justify-content: center; align-items: center;
+      transition: opacity 0.5s ease;
+    }
+    #ftco-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .spinner {
+      width: 50px; height: 50px;
+      border: 5px solid #eee;
+      border-top-color: #F96D00;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Slider Banners */
+    .banner-index-wrapper { position: relative; width: 100%; overflow: hidden; height: 100vh; background-color: #000; }
+    .banner-index-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; opacity: 0; transition: opacity 1s ease-in-out; }
+    .banner-index-container.active { display: block; opacity: 1; }
+    .banner-index-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .banner-index-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.4); }
+    .banner-index-text {
+      position: absolute; top: 80%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 10; text-align: center; width: 100%;
+    }
+    .banner-index-button {
+      background-color: #25d366; color: white; padding: 12px 30px; border-radius: 50px;
+      font-weight: bold; font-size: 1.2rem; text-decoration: none;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: transform 0.2s;
+    }
+    .banner-index-button:hover { transform: scale(1.05); background-color: #1ebe57; }
+
+    /* Nieve */
+    .snowflake {
+      position: absolute; top: -10px; color: white; font-size: 1em; pointer-events: none;
+      animation: fall linear infinite; z-index: 1;
+    }
+    @keyframes fall { 0% { transform: translateY(-10px); } 100% { transform: translateY(100vh); } }
+
+    /* WhatsApp */
+    .whatsapp-button {
+      position: fixed; bottom: 90px; right: 20px; z-index: 1001; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      background: none; width: 88px; height: 88px; border-radius: 50%;
+    }
+    #whatsappAnim { width: 85px; height: 85px; }
+    .help-window {
+      position: fixed; bottom: 90px; right: 20px; width: 320px; background: #fff;
+      border-radius: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 999;
+      display: none; flex-direction: column; max-height: 80vh; border: 2px solid #25d366;
+    }
+    .help-window.show { display: flex; }
+    .help-header {
+      background: #25d366; padding: 15px; font-weight: bold; display: flex;
+      justify-content: space-between; color: white; border-radius: 14px 14px 0 0;
+    }
+    .help-options li a { display: block; padding: 12px 15px; border-bottom: 1px solid #eee; color: #333; }
+    .help-options li a:hover { background-color: #f0fdf4; color: #25d366; }
+
+    /* Menú Colores */
+    .menu-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 20px; background: #f9fafb; }
+    .menu-btn { padding: 10px 20px; border-radius: 8px; color: white; font-weight: bold; text-align: center; transition: transform 0.2s; }
+    .menu-btn:hover { transform: translateY(-2px); }
+    .btn-blue { background-color: #3b82f6; }
+    .btn-orange { background-color: #f97316; }
+    .btn-green { background-color: #10b981; }
+    .btn-red { background-color: #ef4444; }
+    .btn-yellow { background-color: #facc15; }
+    .btn-gray { background-color: #6b7280; }
+  </style>
+</head>
+
+<body class="font-['Roboto',_sans-serif] antialiased">
+
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RVHB936" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div id="ftco-loader">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="whatsapp-button" onclick="toggleHelp(event)" title="Contacta con un asesor">
+    <div id="whatsappAnim"></div>
+  </div>
+
+  <div id="helpModal" class="help-window">
+    <div class="help-header">
+      <span>¿En qué podemos ayudarte?</span>
+      <button onclick="toggleHelp(event)" class="text-white font-bold text-lg">✕</button>
+    </div>
+    <ul class="help-options">
+      <li><a href="https://wa.me/573224064354?text=Info%20Exámenes%20Médicos" target="_blank">1. Examen Médico</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Curso%20Alturas" target="_blank">2. Curso en Alturas</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Espacios%20Confinados" target="_blank">3. Espacios Confinados</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Equipos" target="_blank">4. Inspección de Equipos</a></li>
+      <li><a href="https://wa.me/573224064354?text=Info%20Anclajes" target="_blank">5. Instalación de Anclajes</a></li>
+      <li><a href="https://wa.me/573224064354?text=Descargar%20Certificados" target="_blank">6. Descargar Certificados</a></li>
+      <li><a href="https://wa.me/573224064354?text=Asesor" target="_blank">7. Asesor</a></li>
+    </ul>
+  </div>
+
+  <div id="header-placeholder"></div>
+
+  <div class="banner-index-wrapper">
+    
+    <div class="banner-index-container active">
+        <picture>
+            <source media="(max-width: 768px)" srcset="mujer mobile.pn">
+            <img src="images/mujer escritorio.jpg" alt="Feliz Navidad" class="banner-index-image">
+        </picture>
+        <div class="banner-index-overlay"></div>
+        <div class="banner-index-text">
+            <a href="https://wa.me/573224064354" class="banner-index-button">Cotizar Ahora</a>
+        </div>
+    </div>   
+    
+    <div class="banner-index-container active">
+        <picture>
+            <source media="(max-width: 768px)" srcset="images/hombre mobile.png">
+            <img src="images/hombre escritorio.jpg" alt="Exámenes Médicos" class="banner-index-image">
+        </picture>
+        <div class="banner-index-overlay"></div>
+        <div class="banner-index-text">
+            <a href="https://wa.me/573224064354" class="banner-index-button">Cotizar Ahora</a>
+        </div>
+    </div>
+    <div class="banner-index-container">
+        <picture>
+            <source media="(max-width: 768px)" srcset="images/BANNER-3..jpg">
+            <img src="images/BANNER-3.5.jpg" alt="IPS Cumbre" class="banner-index-image">
+        </picture>
+        <div class="banner-index-overlay"></div>
+        <div class="banner-index-text">
+            <a href="https://wa.me/573224064354" class="banner-index-button">Cotizar Ahora</a>
+        </div>
+    </div>
+    <div class="banner-index-container">
+        <picture>
+            <source media="(max-width: 768px)" srcset="images/BANNER-4.5.jpg">
+            <img src="images/BANNER-4.jpg" alt="Espacios Confinados" class="banner-index-image">
+        </picture>
+        <div class="banner-index-overlay"></div>
+        <div class="banner-index-text">
+            <a href="https://wa.me/573224064354" class="banner-index-button">Cotizar Ahora</a>
+        </div>
+    </div>
+  
+    </div>
+
+    <div id="banner-dots" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20">
+        </div>
+
+  </div>
+
+  <div class="menu-grid">
+    <a href="Examenes" class="menu-btn btn-blue">Exámenes</a>
+    <a href="Alturas" class="menu-btn btn-orange">Alturas</a>
+    <a href="Confinados" class="menu-btn btn-green">Confinados</a>
+    <a href="Equipos" class="menu-btn btn-red">Equipos</a>
+    <a href="Anclajes" class="menu-btn btn-yellow">Anclajes</a>
+    <a href="Andamios" class="menu-btn btn-gray">Andamios</a>
+  </div>
+
+  <div class="w-full bg-white py-14 overflow-hidden border-t border-gray-100">
+  
+  <div class="flex items-center justify-center gap-4 mb-12">
+    <div class="h-[1px] w-12 bg-gray-300"></div>
+    <span class="text-sm font-mono font-bold tracking-[0.4em] text-gray-400 uppercase">Acreditaciones Técnicas</span>
+    <div class="h-[1px] w-12 bg-gray-300"></div>
+  </div>
+
+  <div class="relative flex overflow-x-hidden group">
+    <div class="flex animate-infinite-slide whitespace-nowrap items-center">
+      
+      <div class="flex items-center gap-16 px-8">
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/ministerio.png" alt="Ministerio" class="h-9 w-auto object-contain">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono font-bold text-gray-800">REF. LEGAL</span>
+            <span class="text-[11px] font-mono text-gray-500 uppercase">Res. 4272/0491</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/icontec.png" alt="ICONTEC" class="h-14 w-auto">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono font-bold text-gray-800">NORMA ANSI</span>
+            <span class="text-[11px] font-mono text-gray-500 uppercase">Z359.16 (2016)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/bureau.png" alt="Bureau" class="h-14 w-auto">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono font-bold text-gray-800">AUDITORÍA</span>
+            <span class="text-[11px] font-mono text-gray-500 uppercase">Veritas Cert.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/onac.png" alt="ONAC" class="h-8 w-auto">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono font-bold text-gray-800">CALIDAD ISO</span>
+            <span class="text-[11px] font-mono text-gray-500 uppercase">17020:2012</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/icontec.png" alt="ICONTEC" class="h-14 w-auto">
+          <div class="flex flex-col">
+            <span class="text-xs font-mono font-bold text-gray-800">NORMA ANSI</span>
+            <span class="text-[11px] font-mono text-gray-500 uppercase">Z359.18 (2017)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-16 px-8">
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/ministerio.png" class="h-9 w-auto object-contain">
+          <div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">REF. LEGAL</span><span class="text-[11px] font-mono text-gray-500 uppercase">Res. 4272/0491</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/icontec.png" class="h-14 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">NORMA ANSI</span><span class="text-[11px] font-mono text-gray-500 uppercase">Z359.16</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/bureau.png" class="h-14 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">AUDITORÍA</span><span class="text-[11px] font-mono text-gray-500 uppercase">Veritas Cert.</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/onac.png" class="h-8 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">CALIDAD ISO</span><span class="text-[11px] font-mono text-gray-500 uppercase">17020:2012</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/icontec.png" class="h-14 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">NORMA ANSI</span><span class="text-[11px] font-mono text-gray-500 uppercase">Z359.18</span></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-16 px-8">
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/ministerio.png" class="h-9 w-auto object-contain">
+          <div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">REF. LEGAL</span><span class="text-[11px] font-mono text-gray-500 uppercase">Res. 4272/0491</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/icontec.png" class="h-14 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">NORMA ANSI</span><span class="text-[11px] font-mono text-gray-500 uppercase">Z359.16</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/bureau.png" class="h-14 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">AUDITORÍA</span><span class="text-[11px] font-mono text-gray-500 uppercase">Veritas Cert.</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/onac.png" class="h-8 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">CALIDAD ISO</span><span class="text-[11px] font-mono text-gray-500 uppercase">17020:2012</span></div>
+        </div>
+        <div class="flex items-center gap-4 border-r border-gray-100 pr-12">
+          <img src="images/icontec.png" class="h-14 w-auto"><div class="flex flex-col"><span class="text-xs font-mono font-bold text-gray-800">NORMA ANSI</span><span class="text-[11px] font-mono text-gray-500 uppercase">Z359.18</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Animación optimizada para loop sin saltos */
+  @keyframes infinite-slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.33%); } /* Se mueve un tercio porque hay 3 bloques idénticos */
+  }
+
+  .animate-infinite-slide {
+    animation: infinite-slide 35s linear infinite;
+    display: flex;
+    width: max-content;
+  }
+
+  .group:hover .animate-infinite-slide {
+    animation-play-state: paused;
+  }
+</style>
+
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+        <div class="flex flex-col items-center">
+          <img src="images/somos1.webp" alt="Icono 1" class="h-20 w-20 mb-4 object-contain">
+          <p class="text-gray-700">Somos una organización colombiana de empresas legalmente constituida enfocadas en la solución integral de servicios de seguridad y salud en el trabajo.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="images/somos2.webp" alt="Icono 2" class="h-20 w-20 mb-4 object-contain">
+          <p class="text-gray-700">Contamos con amplia experiencia, trayectoria y somos reconocidos en los diferentes sectores de la construcción y telecomunicaciones.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="images/somos3.webp" alt="Icono 3" class="h-20 w-20 mb-4 object-contain">
+          <p class="text-gray-700">Disponemos de equipos, instrumentos y estructuras que cumplen con los estándares de calidad y normatividad exigidos por la Ley.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="p-8 bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col items-center text-center hover:shadow-xl transition">
+          <img src="images/mision.webp" alt="Misión" class="w-20 h-20 mb-6">
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Misión</h3>
+          <p class="text-gray-600 text-base leading-relaxed">
+            Somos una empresa colombiana de servicios legalmente constituida enfocada a la solución integral de
+            servicios de seguridad y salud en el trabajo, con amplia experiencia, trayectoria y reconocimiento en los
+            diferentes sectores económicos, con base en el cumplimiento de las disposiciones legales vigentes.
+          </p>
+        </div>
+        <div class="p-8 bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col items-center text-center hover:shadow-xl transition">
+          <img src="images/vision.webp" alt="Visión" class="w-20 h-20 mb-6">
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Visión</h3>
+          <p class="text-gray-600 text-base leading-relaxed">
+            Para el año 2026, consolidarnos como un referente nacional en servicios y soluciones integrales en
+            seguridad y salud en el trabajo en los diferentes sectores económicos, así como reconocimiento por factores
+            diferenciales en los procesos y procedimientos de formación en términos de legalidad, calidad, oportunidad y economía.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-20 bg-gray-900 text-white">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    <img src="images/bg_3.webp" class="absolute inset-0 w-full h-full object-cover z-[-1]" alt="Fondo">
+    
+    <div class="relative container mx-auto px-6 text-center z-10">
+      <h2 class="text-2xl font-bold text-orange-500 mb-10 uppercase tracking-widest">Cumbre Colombia</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <strong class="text-5xl font-bold counter" data-target="8">0</strong>
+          <p class="mt-2 text-lg font-medium">AÑOS DE EXPERIENCIA</p>
+        </div>
+        <div>
+          <strong class="text-5xl font-bold counter" data-target="94589">0</strong>
+          <p class="mt-2 text-lg font-medium">PERSONAS CAPACITADAS</p>
+        </div>
+        <div>
+          <strong class="text-5xl font-bold counter" data-target="90234">0</strong>
+          <p class="mt-2 text-lg font-medium">EXÁMENES MÉDICOS</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-50 text-center">
+    <h2 class="text-2xl font-bold text-gray-800 mb-8">Descarga el siguiente documento</h2>
+    <a href="POL-GDC-002 POLITICA DE PROTECCION DE DATOS - CUMBRE COLOMBIA.docx (1) (1).pdf" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-lg shadow-lg transition transform hover:scale-105 inline-flex items-center gap-2">
+      <i data-lucide="download"></i> Política de Protección de Datos
+    </a>
+  </section>
+
+  <footer class="w-full bg-white text-gray-800 border-t border-gray-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto py-12">
+
+      <div class="flex justify-center mb-10">
+        <a href="index">
+          <img src="images/logon.webp" alt="Cumbre Colombia" class="h-14 w-auto">
+        </a>
+      </div>
+
+      <ul class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-lg font-medium border-b border-gray-200 pb-8 mb-8">
+        <li><a href="Alturas" class="hover:text-green-600 transition">Cursos</a></li>
+        <li><a href="Certificados" class="hover:text-green-600 transition">Certificados</a></li>
+        <li><a href="contacto" class="hover:text-green-600 transition">Contacto</a></li>
+        <li><a href="http://somos.cumbrecolombia.com/login.html" class="hover:text-green-600 transition">Iniciar Sesión</a></li>
+      </ul>
+
+      <div class="mb-12">
+        <p class="text-center text-sm font-bold uppercase tracking-widest text-gray-400 mb-8">Empresas y Entidades que nos Avalan</p>
+        
+        <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-10 opacity-90">
+          
+          <div class="flex flex-col items-center">
+            <img src="images/ministerio.png" alt="Ministerio del Trabajo" class="h-14 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">RESOLUCIÓN 4272 Y 0491</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.16" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.16 (2016)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC ANSI Z359.18" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">ANSI/ASSE<br>Z359.18 (2017)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/icontec.png" alt="ICONTEC UNE-EN 795" class="h-20 w-auto object-contain">
+            <span class="text-[11px] text-gray-600 mt-2 font-bold text-center">UNE-EN 795<br>(2012)</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/bureau.png" alt="Bureau Veritas" class="h-20 w-auto object-contain">
+            <div class="h-8"></div> 
+          </div>
+
+          <div class="flex flex-col items-center">
+            <img src="images/onac.png" alt="ONAC Acreditado" class="h-12 w-auto object-contain">
+            <span class="text-xs text-gray-500 mt-2 font-bold">ISO/IEC 17020:2012</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="text-center mb-10 space-y-2">
+        <p class="text-base">Email: <a href="mailto:info@cumbrecolombia.com" class="text-green-600 hover:underline">info@cumbrecolombia.com</a></p>
+        <p class="text-base">Teléfono: <a href="tel:+573013829000" class="text-green-600 hover:underline">301 3829000</a></p>
+        <p class="text-base"><strong>Direcciones:</strong></p>
+        <p class="text-gray-600 text-sm md:text-base">Cl. 71 #21-44, Bogotá | Cl. 21 #68-56, Bogotá | Cra. 33 #44-47, Barranquilla</p>
+      </div>
+
+      <div class="flex space-x-8 justify-center mb-8">
+        <a href="https://www.tiktok.com/@cumbrecolombia" target="_blank"><img src="images/titkok.webp" alt="TikTok" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.instagram.com/cumbrecolombia/" target="_blank"><img src="images/icoinstagram.webp" alt="Instagram" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.facebook.com/CumbreCol" target="_blank"><img src="images/ifacebook.webp" alt="Facebook" class="h-8 w-8 hover:scale-110 transition"></a>
+        <a href="https://www.youtube.com/channel/UCPEqiSVT7RAzHO5mQOOQDyw" target="_blank"><img src="images/yutu.webp" alt="YouTube" class="h-8 w-8 hover:scale-110 transition"></a>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 pt-8 border-t border-gray-100">
+        &copy; 2024 Cumbre Colombia - Todos los derechos reservados. <br>
+        Diseñado por <span class="font-semibold text-green-600">Aw Design</span>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    // 1. Cargar Header
+    document.addEventListener("DOMContentLoaded", function() {
+      fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header-placeholder').innerHTML = data;
+          if (window.lucide) lucide.createIcons();
+        })
+        .catch(e => console.error("Error header:", e));
+    });
+
+    // 2. Ocultar Loader
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('ftco-loader');
+      if (loader) loader.classList.add('hidden');
+    });
+
+    // 3. Iconos
+    lucide.createIcons();
+
+    // 4. Nieve (Del 1 de Diciembre al 1 de Enero)
+    const hoy = new Date();
+    const mes = hoy.getMonth(); // 0 = Enero, 11 = Diciembre
+    const dia = hoy.getDate();
+
+    // La nieve se activa si es diciembre (mes 11) O si es enero (mes 0) y el día es 1.
+    // Esto cubre desde el 1 de diciembre hasta el 1 de enero inclusive.
+    if ( (mes === 11 && dia >= 1 && dia <= 31) || (mes === 0 && dia === 1) ) {
+      setInterval(() => {
+        const s = document.createElement('div');
+        s.classList.add('snowflake');
+        s.textContent = '❄';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = Math.random() * 20 + 10 + 'px';
+        s.style.animationDuration = Math.random() * 5 + 3 + 's';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 8000);
+      }, 200);
+    }
+
+    // 5. Slider Banner + Dots
+    const banners = document.querySelectorAll('.banner-index-container');
+    const dotsContainer = document.getElementById('banner-dots');
+    let currentBanner = 0;
+    let bannerInterval;
+
+    if (banners.length > 0) {
+        // Crear los puntos dinámicamente
+        banners.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = `w-4 h-4 rounded-full border border-white transition-all duration-300 ${index === 0 ? 'bg-white scale-110 shadow-md' : 'bg-white/40 hover:bg-white'}`;
+            dot.ariaLabel = `Ir al banner ${index + 1}`;
+            
+            // Evento Click en el punto
+            dot.addEventListener('click', () => {
+                clearInterval(bannerInterval); // Pausar temporizador al hacer click
+                showBanner(index);
+                startAutoSlide(); // Reiniciar temporizador
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        function showBanner(index) {
+            banners.forEach(b => b.classList.remove('active'));
+            banners[index].classList.add('active');
+            currentBanner = index;
+
+            // Actualizar estilos de los puntos
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i === index) {
+                    dots[i].className = 'w-4 h-4 rounded-full border border-white transition-all duration-300 bg-white scale-110 shadow-md';
+                } else {
+                    dots[i].className = 'w-4 h-4 rounded-full border border-white transition-all duration-300 bg-white/40 hover:bg-white';
+                }
+            }
+        }
+
+        function startAutoSlide() {
+            bannerInterval = setInterval(() => {
+                let nextIndex = (currentBanner + 1) % banners.length;
+                showBanner(nextIndex);
+            }, 5000);
+        }
+
+        startAutoSlide();
+    }
+
+    // 6. WhatsApp Chat
+    function toggleHelp(e) {
+      e.preventDefault();
+      document.getElementById("helpModal").classList.toggle("show");
+    }
+    try {
+      lottie.loadAnimation({
+        container: document.getElementById('whatsappAnim'),
+        renderer: 'svg', loop: true, autoplay: true, path: 'whatsapp.json'
+      });
+    } catch(e) {}
+
+    // 7. Contadores
+    const counters = document.querySelectorAll('.counter');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          const el = entry.target;
+          const target = +el.getAttribute('data-target');
+          let count = 0;
+          const inc = Math.ceil(target / 100);
+          const timer = setInterval(() => {
+            count += inc;
+            if(count >= target) { count = target; clearInterval(timer); }
+            el.innerText = count.toLocaleString();
+          }, 20);
+          observer.unobserve(el);
+        }
+      });
+    });
+    counters.forEach(c => observer.observe(c));
+  </script>
+
+</body>
+</html>
